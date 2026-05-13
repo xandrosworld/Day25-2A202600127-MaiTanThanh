@@ -1,0 +1,308 @@
+{
+  "total_requests": 640,
+  "availability": 1.0,
+  "error_rate": 0.0,
+  "latency_p50_ms": 264.09,
+  "latency_p95_ms": 499.78,
+  "latency_p99_ms": 537.1,
+  "fallback_success_rate": 1.0,
+  "cache_hit_rate": 0.1672,
+  "circuit_open_count": 10,
+  "recovery_time_ms": 1309.31,
+  "estimated_cost": 0.235648,
+  "estimated_cost_saved": 0.06722,
+  "cache_false_hits_blocked": 1,
+  "route_counts": {
+    "fallback:backup": 341,
+    "primary:primary": 192,
+    "cache_hit:1.00": 107
+  },
+  "provider_counts": {
+    "backup": 341,
+    "primary": 192
+  },
+  "scenarios": {
+    "primary_timeout_100": "pass",
+    "primary_flaky_50": "pass",
+    "all_healthy": "pass",
+    "cache_stale_candidate": "pass",
+    "warm_cache_faq_burst": "pass",
+    "concurrent_load_200": "pass"
+  },
+  "scenario_details": {
+    "primary_timeout_100": {
+      "description": "Primary fails 100%; backup should carry the traffic after the circuit opens.",
+      "expected": "Primary opens quickly; backup serves nearly all traffic; no static fallback.",
+      "observed": "availability=1.000, fallback_rate=1.000, cache_hit_rate=0.000, opens=2, providers[backup=120], false_hits_blocked=0",
+      "status": "pass",
+      "summary": {
+        "total_requests": 120,
+        "availability": 1.0,
+        "error_rate": 0.0,
+        "latency_p50_ms": 297.79,
+        "latency_p95_ms": 508.18,
+        "latency_p99_ms": 533.41,
+        "fallback_success_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "circuit_open_count": 2,
+        "recovery_time_ms": null,
+        "estimated_cost": 0.04194,
+        "estimated_cost_saved": 0.0,
+        "cache_false_hits_blocked": 0,
+        "route_counts": {
+          "fallback:backup": 120
+        },
+        "provider_counts": {
+          "backup": 120
+        }
+      }
+    },
+    "primary_flaky_50": {
+      "description": "Primary fails 50%; traffic should split across primary and backup.",
+      "expected": "Primary and backup both serve traffic; circuit opens at least once.",
+      "observed": "availability=1.000, fallback_rate=1.000, cache_hit_rate=0.000, opens=3, providers[backup=91, primary=29], false_hits_blocked=0",
+      "status": "pass",
+      "summary": {
+        "total_requests": 120,
+        "availability": 1.0,
+        "error_rate": 0.0,
+        "latency_p50_ms": 289.06,
+        "latency_p95_ms": 522.6,
+        "latency_p99_ms": 546.13,
+        "fallback_success_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "circuit_open_count": 3,
+        "recovery_time_ms": 1110.01,
+        "estimated_cost": 0.048156,
+        "estimated_cost_saved": 0.0,
+        "cache_false_hits_blocked": 0,
+        "route_counts": {
+          "primary:primary": 29,
+          "fallback:backup": 91
+        },
+        "provider_counts": {
+          "primary": 29,
+          "backup": 91
+        }
+      }
+    },
+    "all_healthy": {
+      "description": "Both providers are healthy; primary should serve every request.",
+      "expected": "Primary serves all traffic; backup stays idle; no circuit opens.",
+      "observed": "availability=1.000, fallback_rate=0.000, cache_hit_rate=0.000, opens=0, providers[primary=80], false_hits_blocked=0",
+      "status": "pass",
+      "summary": {
+        "total_requests": 80,
+        "availability": 1.0,
+        "error_rate": 0.0,
+        "latency_p50_ms": 216.67,
+        "latency_p95_ms": 239.9,
+        "latency_p99_ms": 240.63,
+        "fallback_success_rate": 0.0,
+        "cache_hit_rate": 0.0,
+        "circuit_open_count": 0,
+        "recovery_time_ms": null,
+        "estimated_cost": 0.04681,
+        "estimated_cost_saved": 0.0,
+        "cache_false_hits_blocked": 0,
+        "route_counts": {
+          "primary:primary": 80
+        },
+        "provider_counts": {
+          "primary": 80
+        }
+      }
+    },
+    "cache_stale_candidate": {
+      "description": "Low threshold plus year-sensitive prompts should trigger false-hit protection.",
+      "expected": "Year-sensitive prompts should be blocked as false hits even with a low threshold.",
+      "observed": "availability=1.000, fallback_rate=0.000, cache_hit_rate=0.875, opens=0, providers[primary=5], false_hits_blocked=1",
+      "status": "pass",
+      "summary": {
+        "total_requests": 40,
+        "availability": 1.0,
+        "error_rate": 0.0,
+        "latency_p50_ms": 1.74,
+        "latency_p95_ms": 231.59,
+        "latency_p99_ms": 240.96,
+        "fallback_success_rate": 0.0,
+        "cache_hit_rate": 0.875,
+        "circuit_open_count": 0,
+        "recovery_time_ms": null,
+        "estimated_cost": 0.0029,
+        "estimated_cost_saved": 0.02646,
+        "cache_false_hits_blocked": 1,
+        "route_counts": {
+          "primary:primary": 5,
+          "cache_hit:1.00": 35
+        },
+        "provider_counts": {
+          "primary": 5
+        }
+      }
+    },
+    "warm_cache_faq_burst": {
+      "description": "Repeated FAQ prompts should warm the cache and reduce provider cost.",
+      "expected": "redis cache should warm quickly and save cost on repeated prompts.",
+      "observed": "availability=1.000, fallback_rate=0.000, cache_hit_rate=0.900, opens=0, providers[primary=8], false_hits_blocked=0",
+      "status": "pass",
+      "summary": {
+        "total_requests": 80,
+        "availability": 1.0,
+        "error_rate": 0.0,
+        "latency_p50_ms": 1.87,
+        "latency_p95_ms": 220.97,
+        "latency_p99_ms": 245.14,
+        "fallback_success_rate": 0.0,
+        "cache_hit_rate": 0.9,
+        "circuit_open_count": 0,
+        "recovery_time_ms": null,
+        "estimated_cost": 0.00417,
+        "estimated_cost_saved": 0.04076,
+        "cache_false_hits_blocked": 0,
+        "route_counts": {
+          "primary:primary": 8,
+          "cache_hit:1.00": 72
+        },
+        "provider_counts": {
+          "primary": 8
+        }
+      }
+    },
+    "concurrent_load_200": {
+      "description": "Mixed traffic under concurrent load should stay available and bounded in latency.",
+      "expected": "Concurrent load should stay available with acceptable tail latency.",
+      "observed": "availability=1.000, fallback_rate=1.000, cache_hit_rate=0.000, opens=5, providers[backup=130, primary=70], false_hits_blocked=0",
+      "status": "pass",
+      "summary": {
+        "total_requests": 200,
+        "availability": 1.0,
+        "error_rate": 0.0,
+        "latency_p50_ms": 272.57,
+        "latency_p95_ms": 493.76,
+        "latency_p99_ms": 542.06,
+        "fallback_success_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "circuit_open_count": 5,
+        "recovery_time_ms": 1508.61,
+        "estimated_cost": 0.091672,
+        "estimated_cost_saved": 0.0,
+        "cache_false_hits_blocked": 0,
+        "route_counts": {
+          "primary:primary": 70,
+          "fallback:backup": 130
+        },
+        "provider_counts": {
+          "primary": 70,
+          "backup": 130
+        }
+      }
+    }
+  },
+  "cache_false_hit_examples": [
+    {
+      "query": "Summarize refund policy for 2026 deadline",
+      "cached_key": "Summarize refund policy for 2024 deadline",
+      "score": 0.6929
+    }
+  ],
+  "cache_comparison": {
+    "backend": "redis",
+    "without_cache": {
+      "total_requests": 120,
+      "availability": 1.0,
+      "error_rate": 0.0,
+      "latency_p50_ms": 210.52,
+      "latency_p95_ms": 238.64,
+      "latency_p99_ms": 240.54,
+      "fallback_success_rate": 0.0,
+      "cache_hit_rate": 0.0,
+      "circuit_open_count": 0,
+      "recovery_time_ms": null,
+      "estimated_cost": 0.07076,
+      "estimated_cost_saved": 0.0,
+      "cache_false_hits_blocked": 0,
+      "route_counts": {
+        "primary:primary": 120
+      },
+      "provider_counts": {
+        "primary": 120
+      }
+    },
+    "with_cache": {
+      "total_requests": 120,
+      "availability": 1.0,
+      "error_rate": 0.0,
+      "latency_p50_ms": 1.45,
+      "latency_p95_ms": 236.62,
+      "latency_p99_ms": 247.56,
+      "fallback_success_rate": 0.0,
+      "cache_hit_rate": 0.6667,
+      "circuit_open_count": 0,
+      "recovery_time_ms": null,
+      "estimated_cost": 0.02353,
+      "estimated_cost_saved": 0.04939,
+      "cache_false_hits_blocked": 0,
+      "route_counts": {
+        "primary:primary": 40,
+        "cache_hit:1.00": 80
+      },
+      "provider_counts": {
+        "primary": 40
+      }
+    }
+  },
+  "backend_comparison": {
+    "memory": {
+      "total_requests": 120,
+      "availability": 1.0,
+      "error_rate": 0.0,
+      "latency_p50_ms": 0.42,
+      "latency_p95_ms": 233.44,
+      "latency_p99_ms": 238.4,
+      "fallback_success_rate": 0.0,
+      "cache_hit_rate": 0.6667,
+      "circuit_open_count": 0,
+      "recovery_time_ms": null,
+      "estimated_cost": 0.02451,
+      "estimated_cost_saved": 0.05179,
+      "cache_false_hits_blocked": 0,
+      "route_counts": {
+        "primary:primary": 40,
+        "cache_hit:1.00": 80
+      },
+      "provider_counts": {
+        "primary": 40
+      }
+    },
+    "redis": {
+      "total_requests": 120,
+      "availability": 1.0,
+      "error_rate": 0.0,
+      "latency_p50_ms": 1.45,
+      "latency_p95_ms": 236.62,
+      "latency_p99_ms": 247.56,
+      "fallback_success_rate": 0.0,
+      "cache_hit_rate": 0.6667,
+      "circuit_open_count": 0,
+      "recovery_time_ms": null,
+      "estimated_cost": 0.02353,
+      "estimated_cost_saved": 0.04939,
+      "cache_false_hits_blocked": 0,
+      "route_counts": {
+        "primary:primary": 40,
+        "cache_hit:1.00": 80
+      },
+      "provider_counts": {
+        "primary": 40
+      }
+    }
+  },
+  "notes": {
+    "cache_backend": "redis",
+    "cache_ttl_seconds": 300,
+    "similarity_threshold": 0.92,
+    "load_test_requests": 120,
+    "load_test_concurrency": 10
+  }
+}
